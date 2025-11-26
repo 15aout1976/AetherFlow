@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherFlow - Global Media Delivery at Zero Cost</title>
+    <meta name="description" content="The world's first zero-infrastructure-cost media delivery platform. Enterprise performance at free tier prices.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="AetherFlow - Zero-Cost Global Media Delivery">
+    <meta property="og:description" content="Breakthrough platform delivering infinite-scale media at zero infrastructure cost">
+    <meta property="og:type" content="website">
+    
+    <style>
+        /*! AetherFlow - Modern CSS Reset & Base */
+        :root {
+            --primary: #667EEA;
+            --primary-dark: #5A6FD8;
+            --secondary: #764BA2;
+            --accent: #00D4AA;
+            --accent-dark: #00B894;
+            --text: #2D3748;
+            --text-light: #718096;
+            --background: #FFFFFF;
+            --background-alt: #F7FAFC;
+            --border: #E2E8F0;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--background);
+            overflow-x: hidden;
+        }
+
+        /*! Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--text);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        /*! Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-alt {
+            background: var(--background-alt);
+        }
+
+        /*! Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cta-button {
+            background: var(--gradient);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cta-button-accent {
+            background: var(--gradient-accent);
+        }
+
+        .cta-button-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /*! Hero Section */
+        .hero {
+            padding: 12rem 0 5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #F7FAFC 0%, #EDF2F7 100%);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /*! Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /*! Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--accent);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-accent);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 1rem 0;
+        }
+
+        .price-period {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /*! Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 3rem 0;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            flex-shrink: 0;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /*! Architecture Showcase */
+        .architecture {
+            background: var(--gradient);
+            color: white;
+            border-radius: 1rem;
+            padding: 3rem;
+            margin: 3rem 0;
+        }
+
+        .architecture h2, .architecture h3 {
+            color: white;
+        }
+
+        .architecture p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /*! Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /*! Engineer Section */
+        .engineer-section {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .engineer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--background-alt);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        /*! Footer */
+        .footer {
+            background: var(--text);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /*! Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section {
+                padding: 3rem 0;
+            }
+            
+            .hero {
+                padding: 8rem 0 3rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: none;
+            }
+            
+            .pricing-card.featured:hover {
+                transform: translateY(-5px);
+            }
+        }
+
+        /*! Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon">⚡</span>
+                AetherFlow
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#demo" class="cta-button">Request Demo</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Global Media Delivery at Zero Cost</h1>
+            <p class="hero-subtitle">
+                The breakthrough platform that delivers infinite-scale media streaming 
+                with zero infrastructure costs. Enterprise performance meets free-tier economics.
+            </p>
+            
+            <div class="hero-badges">
+                <div class="badge">🚀 500M+ Visits/Month Capacity</div>
+                <div class="badge">💰 $0 Infrastructure Costs</div>
+                <div class="badge">🌍 200+ Edge Locations</div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <a href="#pricing" class="cta-button" style="margin-right: 1rem;">View Pricing</a>
+                <a href="#demo" class="cta-button cta-button-accent">Start Free Trial</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">The Impossible, Made Possible</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Multi-Source Intelligence</h3>
+                    <p>Automatically routes media through Facebook, YouTube, Instagram, and TikTok while maintaining zero delivery costs.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Edge-First Architecture</h3>
+                    <p>Leverages Cloudflare's global network with intelligent caching that improves with scale.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Negative Marginal Costs</h3>
+                    <p>The more you scale, the more you save. Zero bandwidth costs at any traffic volume.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Platform Agnostic</h3>
+                    <p>Works with any CMS, framework, or hosting provider. No vendor lock-in ever.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Real-Time Analytics</h3>
+                    <p>Comprehensive performance metrics and cost savings tracking across all platforms.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Auto-Scaling Magic</h3>
+                    <p>From 100 to 100 million visits without configuration changes or cost increases.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section section-alt">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Simple, Transparent Pricing</h2>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem; color: var(--text-light);">
+                Enterprise-grade performance at revolutionary prices. Scale infinitely without increasing costs.
+            </p>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Starter</h3>
+                    <p>Perfect for small agencies and growing businesses</p>
+                    <div class="price">$99<span class="price-period">/month</span></div>
+                    <ul class="pricing-features">
+                        <li>Up to 50,000 visits/month</li>
+                        <li>3 Media Sources (Facebook, YouTube, Instagram)</li>
+                        <li>Basic Analytics Dashboard</li>
+                        <li>Email Support</li>
+                        <li>99.9% Uptime SLA</li>
+                        <li>50GB Media Storage</li>
+                    </ul>
+                    <a href="#contact" class="cta-button cta-button-outline" style="width: 100%; text-align: center;">Get Started</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <h3>Professional</h3>
+                    <p>Our most popular plan for scaling businesses</p>
+                    <div class="price">$299<span class="price-period">/month</span></div>
+                    <ul class="pricing-features">
+                        <li>Up to 500,000 visits/month</li>
+                        <li>5 Media Sources (+TikTok, Google Photos)</li>
+                        <li>Advanced Analytics & Reporting</li>
+                        <li>Priority Support</li>
+                        <li>99.99% Uptime SLA</li>
+                        <li>250GB Media Storage</li>
+                        <li>White-label Options</li>
+                        <li>API Access</li>
+                    </ul>
+                    <a href="#contact" class="cta-button" style="width: 100%; text-align: center;">Start Free Trial</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Enterprise</h3>
+                    <p>For organizations with massive scale requirements</p>
+                    <div class="price">$999<span class="price-period">/month</span></div>
+                    <ul class="pricing-features">
+                        <li>5M+ visits/month</li>
+                        <li>Unlimited Media Sources</li>
+                        <li>Custom Analytics & AI Insights</li>
+                        <li>24/7 Dedicated Support</li>
+                        <li>99.999% Uptime SLA</li>
+                        <li>1TB+ Media Storage</li>
+                        <li>Full White-label Solution</li>
+                        <li>Custom Integrations</li>
+                        <li>SLA Guarantee</li>
+                    </ul>
+                    <a href="#contact" class="cta-button cta-button-outline" style="width: 100%; text-align: center;">Contact Sales</a>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="color: var(--text-light);">All plans include zero infrastructure costs and global edge delivery</p>
+                <a href="#contact" class="cta-button cta-button-accent" style="margin-top: 1rem;">Custom Enterprise Solutions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">Breakthrough Architecture</h2>
+            
+            <div class="architecture">
+                <h3>How We Achieve The Impossible</h3>
+                <p style="margin-bottom: 2rem;">
+                    AetherFlow's patent-pending architecture leverages free-tier optimization, 
+                    multi-platform media sourcing, and edge computing to eliminate infrastructure costs entirely.
+                </p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                    <div>
+                        <h4>🔄 Multi-Source Routing</h4>
+                        <p>Intelligent media delivery from the most cost-effective source</p>
+                    </div>
+                    <div>
+                        <h4>🌐 Edge Optimization</h4>
+                        <p>Global caching network that improves with scale</p>
+                    </div>
+                    <div>
+                        <h4>📦 Zero-Cost CDN</h4>
+                        <p>Leverages platform APIs for free media delivery</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">Performance at Scale</h2>
+            
+            <div class="stats-grid">
+                <div>
+                    <span class="stat-number">$0</span>
+                    <span class="stat-label">Infrastructure Cost</span>
+                </div>
+                <div>
+                    <span class="stat-number">500M+</span>
+                    <span class="stat-label">Monthly Visits</span>
+                </div>
+                <div>
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">Edge Locations</span>
+                </div>
+                <div>
+                    <span class="stat-number">99.99%</span>
+                    <span class="stat-label">Uptime SLA</span>
+                </div>
+                <div>
+                    <span class="stat-number">&lt;800ms</span>
+                    <span class="stat-label">Global Load Time</span>
+                </div>
+                <div>
+                    <span class="stat-number">0ms</span>
+                    <span class="stat-label">Cache Hit Time</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Get Started with AetherFlow</h2>
+            <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem; color: var(--text-light);">
+                Ready to eliminate your infrastructure costs? Contact our team for a personalized demo.
+            </p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-method">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>contact@aetherflow.com</p>
+                            <p style="color: var(--text-light); font-size: 0.875rem;">Typically responds within 2 hours</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+1 (555) 123-AETHER</p>
+                            <p style="color: var(--text-light); font-size: 0.875rem;">Mon-Fri, 9AM-6PM EST</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">💬</div>
+                        <div>
+                            <h4>Live Chat</h4>
+                            <p>Available on our website</p>
+                            <p style="color: var(--text-light); font-size: 0.875rem;">24/7 for technical support</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">🏢</div>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p>AetherFlow Technologies</p>
+                            <p style="color: var(--text-light); font-size: 0.875rem;">123 Innovation Drive, Tech City</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3 style="margin-bottom: 2rem;">Send us a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Full Name</label>
+                            <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address</label>
+                            <input type="email" id="email" class="form-input" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="company">Company</label>
+                            <input type="text" id="company" class="form-input" placeholder="Enter your company name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="plan">Interested Plan</label>
+                            <select id="plan" class="form-input">
+                                <option value="">Select a plan</option>
+                                <option value="starter">Starter ($99/month)</option>
+                                <option value="professional">Professional ($299/month)</option>
+                                <option value="enterprise">Enterprise ($999/month)</option>
+                                <option value="custom">Custom Solution</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="message">Message</label>
+                            <textarea id="message" class="form-textarea" placeholder="Tell us about your project and requirements..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineer Section -->
+    <section class="engineer-section">
+        <div class="container">
+            <div class="engineer-badge">
+                <span>⚡ Engineered by</span>
+                <strong>Mourad Soltani</strong>
+                <span>• Global AGI Architect</span>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-light);">
+                Pioneering the future of cost-optimized infrastructure and AI-driven systems
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div style="margin-bottom: 2rem;">
+                <div class="logo" style="color: white; justify-content: center; margin-bottom: 1rem;">
+                    <span class="logo-icon">⚡</span>
+                    AetherFlow
+                </div>
+                <p>Global Media Delivery at Zero Cost</p>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="#architecture">Technology</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#contact">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            
+            <p>&copy; 2024 AetherFlow Technologies. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.875rem;">
+                Breakthrough architecture engineered by Mourad Soltani
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple scroll animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe feature cards
+            document.querySelectorAll('.feature-card, .pricing-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 100) {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                    navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                    navbar.style.boxShadow = 'none';
+                }
+            });
+
+            // Smooth scroll for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Contact form handling
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = {
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    company: document.getElementById('company').value,
+                    plan: document.getElementById('plan').value,
+                    message: document.getElementById('message').value
+                };
+                
+                // In a real implementation, you would send this to your backend
+                console.log('Form submitted:', formData);
+                
+                // Show success message
+                alert('Thank you for your message! We will contact you within 24 hours.');
+                
+                // Reset form
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>
